@@ -1,5 +1,87 @@
 # Digital VLSI SoC_design and planning
+## Contents
+
+- [Day 1: Inception of open-source EDA, OpenLANE and Sky130 PDK](#day-1)
+- [Day 2: Floorplanning, placement and library cells](#day-2)
+- [Day 3: Cell design and characterization using Magic and ngspice](#day-3)
+- [Day 4: Pre-layout timing analysis and clock tree synthesis](#day-4)
+- [Day 5: PDN, routing and post-route timing](#day-5)
+
 ## Day 1
+
+**Inception of open-source EDA, OpenLANE and Sky130 PDK**
+
+<details>
+<summary>Theory</summary>
+
+### How a chip is put together
+- **Package:** the black component we see on a board is a protective case. The silicon sits inside it and connects to the package pins, commonly through wire bonding.
+- **Die, core and pads:** the die is the piece of silicon. Pads around its edge carry signals in and out, and the core inside them holds the logic.
+- **Macros and foundry IPs:** macros are reusable blocks of digital logic. Foundry IPs (such as PLLs, ADCs and SRAM) depend on the foundry's process.
+
+### From software to hardware
+The operating system handles the application, the compiler turns its code into instructions for the target ISA (here **RISC-V**), and the assembler converts those into binary. The hardware that executes them is described in **RTL**, then taken through synthesis and physical design. `picorv32a` is the RISC-V core used in these labs.
+
+### Open-source ASIC design
+It needs three things: **RTL designs**, **EDA tools** and a **PDK** (Process Design Kit: design rules, device models, standard cell and I/O libraries). Google and SkyWater released the open-source **Sky130** (130 nm) PDK in 2020.
+
+### OpenLANE flow (RTL to GDSII)
+| Stage | What happens |
+|---|---|
+| Synthesis | RTL is mapped to standard cells, giving a gate-level netlist |
+| Floorplanning and power planning | Die and core area, I/O pins, macros and the power network are planned |
+| Placement | Global placement finds rough positions; detailed placement makes them legal |
+| Clock Tree Synthesis | The clock is distributed with low skew |
+| Routing | Cells are connected using the metal layers |
+| Sign-off | DRC, LVS and timing analysis |
+
+**Flop ratio** = number of D flip-flops / total number of cells. It shows how much of the design is sequential logic.
+
+### Where each file type fits
+| File | Contents |
+|---|---|
+| `.v` | RTL or gate-level netlist in Verilog |
+| `.sdc` | Timing constraints: clock period, input and output delays |
+| `.lib` | Timing and power of each standard cell |
+| `.lef` | Abstract layout: cell size, pins, metal layers |
+| `.def` | Placement and routing of the design at a given stage |
+| `.gds` | Final layout sent for fabrication |
+
+```mermaid
+flowchart LR
+  A[RTL] --> B[Synthesis] --> C[Floorplan + PDN] --> D[Placement] --> E[CTS] --> F[Routing] --> G[Sign-off] --> H[GDSII]
+```
+
+### Tools inside OpenLANE
+| Task | Tool |
+|---|---|
+| Synthesis and technology mapping | Yosys, ABC |
+| Timing analysis | OpenSTA |
+| Floorplan, placement, CTS | OpenROAD |
+| Detailed routing | TritonRoute |
+| Layout viewing, DRC, extraction | Magic |
+| LVS | Netgen |
+
+### Design for Test
+An optional stage after synthesis that makes a manufactured chip testable. Flip-flops are stitched into **scan chains**, and test patterns are generated to detect faults.
+
+### Antenna effect
+During fabrication, long metal wires can collect charge and damage the transistor gate they connect to. It is fixed by jumping to a higher metal layer or adding an **antenna diode**.
+
+### Lab notes
+| Command | Purpose |
+|---|---|
+| `docker` | Starts the container that has the OpenLANE tools |
+| `./flow.tcl -interactive` | Runs the flow one step at a time |
+| `package require openlane 0.9` | Loads the OpenLANE Tcl commands |
+| `prep -design picorv32a` | Creates the run folder and merges the technology and cell LEF files |
+| `run_synthesis` | Runs Yosys and ABC, followed by timing analysis |
+
+Each run gets its own folder under `designs/picorv32a/runs/`, holding `logs`, `reports`, `results` and `tmp`.
+
+From the synthesis report, the flop ratio is 1613 / 14876 = 0.1084, or about **10.84%**. The rest of the cells are mostly combinational logic and buffers.
+
+</details>
 
 <details>
   <summary>Lab</summary>
@@ -53,6 +135,80 @@ run_synthesis
 
 ## Day 2
 
+**Floorplanning, placement and library cells**
+
+<details>
+<summary>Theory</summary>
+
+### Floorplanning
+- **Utilization factor** = area occupied by the netlist / total core area. Some space is left free for buffers and routing.
+- **Aspect ratio** = core height / core width. A value of 1 means a square core.
+- **Pre-placed cells:** large blocks (memories, muxes and so on) are fixed before automated placement.
+- **Decoupling capacitors:** placed near these blocks to supply current locally during switching.
+- **Power planning:** a mesh of VDD and VSS lines reduces voltage droop and ground bounce.
+- **Pin placement:** I/O pins go between the core and die edges, close to the logic they connect to.
+
+A good floorplan keeps connected blocks close and leaves enough routing space. A bad one leads to congestion, long wires and timing failures.
+
+### Placement
+Global placement reduces total wirelength, and detailed placement then removes overlaps and aligns cells to rows. Buffers are added where long wires would degrade the signal.
+
+### Library cells and characterization
+Each standard cell goes through design (circuit, layout) and characterization, which produces timing, power and noise models (`.lib`).
+- **Slew:** time a signal takes to move between two set voltage levels.
+- **Propagation delay:** time between the input and output crossing their threshold points, usually 50%.
+
+### Core utilization example
+A netlist occupying 4 square units inside a core of 8 square units has a utilization of 0.5. In practice about 50% to 70% is targeted, so there is room for optimization and routing.
+
+### Why noise margin matters
+A signal is read correctly only if it stays inside the valid range:
+- NMH = VOH - VIH
+- NML = VIL - VOL
+
+A voltage drop or ground bounce that pushes a signal into the undefined region can cause wrong values. Decoupling capacitors and a power mesh reduce this.
+
+### Floorplan settings in OpenLANE
+| Variable | Controls |
+|---|---|
+| `FP_CORE_UTIL` | Target core utilization (%) |
+| `FP_ASPECT_RATIO` | Height to width ratio |
+| `FP_IO_MODE` | How I/O pins are spread |
+| `FP_IO_HMETAL` / `FP_IO_VMETAL` | Metal layers for the pins |
+
+Settings in the design's `config.tcl` override the flow defaults, and PDK-specific config files override both.
+
+### Calculating die area
+The floorplan `.def` file has a `DIEAREA (x0 y0) (x1 y1)` line in database units. With 1000 units per micron:
+
+```math
+Width = \frac{x_1 - x_0}{1000}, \quad Height = \frac{y_1 - y_0}{1000}, \quad Area = Width \times Height\ (\mu m^2)
+```
+
+### What to check in Magic
+- I/O pins around the boundary and the layer each one uses
+- Decap cells along the edges and tap cells at regular spacing (tap cells prevent latch-up)
+- Standard cells still unplaced near the origin after floorplanning
+- Cells aligned in rows after placement
+
+### Stages of placement
+1. **Binding:** each netlist element is matched to a physical cell from the library.
+2. **Placement:** cells are positioned to keep connected logic close.
+3. **Optimization:** wirelength and capacitance are estimated, and repeaters are added.
+4. **Legalization:** overlaps are removed.
+
+The objective of global placement is lower **HPWL** (half-perimeter wirelength). The overflow value in the log should fall as it converges.
+
+### Cell design flow
+```mermaid
+flowchart LR
+  A[Inputs: PDK, DRC/LVS rules, SPICE models, specs] --> B[Design: circuit, layout, extraction] --> C[Outputs: CDL, GDSII, LEF, extracted netlist] --> D[Characterization: timing, power, noise]
+```
+
+Layout is planned using the **Euler path** and a **stick diagram** to share diffusion and save area.
+
+</details>
+
 <details>
 <summary>Lab</summary>
   
@@ -86,6 +242,70 @@ magic -T /home/vsduser//Desktop/work/tools/openlane_working_dir/pdks/sky130A/lib
 
 
 ## Day 3
+
+**Cell design and characterization using Magic and ngspice**
+
+<details>
+<summary>Theory</summary>
+
+### CMOS inverter
+An inverter uses a PMOS pull-up and an NMOS pull-down. A **SPICE deck** lists the connections, component sizes, load capacitance, supply and input stimulus.
+- **Switching threshold (Vm):** the point where Vin equals Vout.
+- **DC analysis** gives the transfer characteristic; **transient analysis** gives rise and fall delays.
+
+### Fabrication (16-mask CMOS process)
+Substrate selection, active region creation, N-well and P-well formation, gate formation, lightly doped drain, source and drain formation, local interconnect, and higher-level metal formation.
+
+### Extraction, simulation and DRC
+The layout is opened in **Magic**, extracted to a SPICE netlist with parasitics, and simulated in **ngspice** to measure:
+- Rise time: output going from 20% to 80%
+- Fall time: output going from 80% to 20%
+- Cell delay: 50% of input to 50% of output
+
+**DRC** checks the layout against the foundry's rules, such as minimum width, spacing and enclosure. These rules are defined in the Magic tech file.
+
+### Inverter behaviour
+| Input | PMOS | NMOS | Output |
+|---|---|---|---|
+| 0 | ON | OFF | 1 |
+| 1 | OFF | ON | 0 |
+
+PMOS is usually made wider than NMOS because holes move more slowly than electrons. Increasing PMOS width shifts Vm higher and speeds up the rising output.
+
+### Fabrication steps in detail
+1. **Substrate:** a lightly doped P-type silicon wafer is chosen.
+2. **Active regions:** oxide, nitride and photoresist are deposited, and field oxide is grown to isolate transistors (LOCOS).
+3. **Wells:** boron forms the P-well and phosphorus the N-well, then heat drives them deeper.
+4. **Gate:** the threshold voltage is adjusted by implant, a thin gate oxide is grown and polysilicon is patterned.
+5. **LDD:** light doping near the gate reduces hot electron and short channel effects.
+6. **Source and drain:** side wall spacers are formed, followed by heavy implants and annealing.
+7. **Local interconnect:** titanium is deposited to form contacts and local wiring.
+8. **Metal layers:** oxide is deposited and planarized (CMP), then contact holes, vias and metal are built layer by layer.
+
+### Power in CMOS
+- **Switching power:** charging and discharging capacitance, P = αCV²f
+- **Short circuit power:** both transistors conducting briefly during a transition
+- **Leakage power:** current flowing even when the circuit is idle
+
+### Reading the simulation (3.3 V supply)
+| Measurement | From | To |
+|---|---|---|
+| Rise time | output at 0.66 V | output at 2.64 V |
+| Fall time | output at 2.64 V | output at 0.66 V |
+| Rise delay | input at 1.65 V | output rising through 1.65 V |
+| Fall delay | input at 1.65 V | output falling through 1.65 V |
+
+### Useful Magic commands
+| Command | Purpose |
+|---|---|
+| `s` | Select the area under the cursor (press again to widen) |
+| `what` | Show the layer of the selection |
+| `box` | Show the size of the drawn box |
+| `tech load <file>` | Reload the tech file |
+| `drc check` | Run DRC again |
+| `drc why` | Explain the violation in the selected area |
+
+</details>
 
 <details>
 <summary>Lab</summary>
@@ -167,6 +387,73 @@ plot y vs time a
 
 
 ## Day 4
+
+**Pre-layout timing analysis and clock tree synthesis**
+
+<details>
+<summary>Theory</summary>
+
+### LEF and custom cells
+A **LEF** file holds only what place-and-route needs: cell size, pin locations and metal shapes. For a cell to fit the routing grid, its pins should lie on track intersections, its width should be an odd multiple of the horizontal track pitch and its height an odd multiple of the vertical pitch.
+
+### Delay tables
+Cell delay depends on **input slew** and **output load**. Libraries store it as lookup tables, and values in between are interpolated.
+
+### Static Timing Analysis
+- **Setup check:** data must arrive early enough before the capturing clock edge.
+- **Hold check:** data must stay stable long enough after the edge.
+- **Slack:** the margin on a path. Negative slack is a violation. For setup, slack = required time - arrival time.
+- **WNS / TNS:** worst negative slack and total negative slack.
+
+Violations can be reduced by upsizing or replacing cells, limiting fanout and adding buffers (timing ECO).
+
+### Clock Tree Synthesis
+CTS builds a buffered tree (for example, an H-tree) so the clock reaches all flip-flops with low **skew**. Shielding clock nets reduces crosstalk. After CTS, timing is analysed with real clock paths instead of an ideal clock.
+
+### Track information
+`tracks.info` gives the offset and pitch of each routing layer. For `li1`, the horizontal direction uses 0.23 µm offset with 0.46 µm pitch, and the vertical uses 0.17 µm offset with 0.34 µm pitch. Setting the same grid in Magic helps check that pins sit on intersections.
+
+### Adding the custom cell to the flow
+1. Save the layout with a new name and export it using `lef write`.
+2. Copy the LEF and the `.lib` files to `picorv32a/src`.
+3. Point `config.tcl` to the libraries and the extra LEF.
+4. Run `prep` again and add the LEF with `add_lefs`.
+
+### Synthesis settings that affect timing
+| Variable | Effect |
+|---|---|
+| `SYNTH_STRATEGY` | Chooses whether to favour area or delay |
+| `SYNTH_BUFFERING` | Allows buffers on high fanout nets |
+| `SYNTH_SIZING` | Allows cells to be resized |
+| `SYNTH_DRIVING_CELL` | Cell assumed to drive the inputs |
+| `SYNTH_MAX_FANOUT` | Limits how many inputs one output drives |
+
+Better timing usually costs more area.
+
+### Timing equations
+```math
+Setup:\ t_{cq} + t_{comb} + t_{setup} + t_{uncertainty} \le T_{clk} + t_{skew}
+```
+```math
+Hold:\ t_{cq} + t_{comb} \ge t_{hold} + t_{skew}
+```
+Here skew = capture clock arrival minus launch clock arrival.
+
+- **Jitter** is the variation in clock edge timing, covered by the uncertainty value.
+- Setup violations depend on the clock period; hold violations do not.
+
+### Clock tree quality
+- **Insertion delay (latency):** time from the clock source to a flip-flop.
+- **Clock buffers** are designed to have nearly equal rise and fall times.
+- **Crosstalk** can cause glitches or change delay, so clock nets are shielded.
+
+### Timing analysis in the lab
+- **Pre-layout STA** uses an ideal clock, with a `pre_sta.conf` file and an SDC file as inputs to OpenSTA.
+- **Timing ECO** replaces weak cells on the worst path with stronger ones using `replace_cell`, then the netlist is written out with `write_verilog`.
+- **Post-CTS STA** in OpenROAD reads the LEF, DEF, netlist, libraries and SDC, and sets the clock as propagated.
+- `CTS_CLK_BUFFER_LIST` decides which buffers CTS may use, so changing it affects skew, timing and area.
+
+</details>
 
 <details>
 
@@ -304,6 +591,62 @@ Successfully run synthesis
 </details>
 
 ## Day 5
+
+**PDN, routing and post-route timing**
+
+<details>
+<summary>Theory</summary>
+
+### Power Distribution Network (PDN)
+The PDN carries VDD and GND from the pads through rings and straps to the standard cell rails. A well-built network limits **IR drop**.
+
+### Routing
+- **Maze routing (Lee's algorithm):** finds a shortest path between two points on a grid.
+- **Global routing** (FastRoute) creates routing guides.
+- **Detailed routing** (TritonRoute) lays the actual wires and vias within those guides while following DRC rules.
+
+Sky130 has a local interconnect layer and five metal layers.
+
+### Parasitic extraction and final timing
+Routed wires add resistance and capacitance. These are extracted into a **SPEF** file and used by **OpenSTA** for post-route timing analysis. The final layout is exported as **GDSII** for fabrication.
+
+### PDN structure
+```mermaid
+flowchart LR
+  A[Power pads] --> B[Core rings] --> C[Vertical and horizontal straps] --> D[Standard cell rails] --> E[Cells]
+```
+`gen_pdn` creates this network. In the standard flow it is run after CTS in this OpenLANE version. Rail spacing matches the standard cell height (2.72 µm for `sky130_fd_sc_hd`).
+
+- **IR drop:** voltage lost across the resistance of power wires.
+- **Electromigration:** metal wearing out because of high current density.
+
+### Global vs detailed routing
+| | Global routing | Detailed routing |
+|---|---|---|
+| Tool | FastRoute | TritonRoute |
+| Output | Routing guides | Actual wires and vias |
+| Focus | Congestion | DRC-clean connections |
+
+### TritonRoute features
+- Follows the guides produced by global routing
+- Routes within a layer in parallel and between layers one after another
+- Uses **access points** to connect pins and layers
+- Searches for low cost connections between access point clusters
+
+### Lee's algorithm
+1. Divide the routing area into a grid and mark obstacles.
+2. Number cells outward from the source (1, 2, 3 and so on) until the target is reached.
+3. Trace back from the target in decreasing order, preferring fewer bends.
+
+It finds the shortest path if one exists, but uses a lot of memory and time on large designs.
+
+### Post-route checks
+1. Confirm the routing log reports zero DRC violations.
+2. Extract parasitics into SPEF.
+3. Run OpenSTA again with the SPEF, since wire delays are now real.
+4. Verify LVS and antenna rules before writing GDSII.
+
+</details>
 
 <details>
   <summary>Lab</summary>
