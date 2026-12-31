@@ -5,7 +5,7 @@
   <summary>Lab</summary>
  
 1. Run 'picorv32a' design synthesis using OpenLANE flow and generate necessary outputs.
-Screenshots of running each commandss
+Screenshots of running each commands
 
 ```
 cd Desktop/work/tools/openlane_working_dir/openlane
