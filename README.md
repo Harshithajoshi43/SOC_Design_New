@@ -1,5 +1,5 @@
 # Digital VLSI SoC_design and planning
-## Contents
+## Contents I am Harshitha and i am idiot
 
 - [Day 1: Inception of open-source EDA, OpenLANE and Sky130 PDK](#day-1)
 - [Day 2: Floorplanning, placement and library cells](#day-2)
