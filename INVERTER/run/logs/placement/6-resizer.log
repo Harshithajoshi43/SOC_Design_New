@@ -1,0 +1,400 @@
+OpenROAD 0.9.0 1415572a73
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Notice 0: Reading LEF file:  /openLANE_flow/designs/picorv32a/runs/harshitha_run/tmp/merged_unpadded.lef
+Notice 0:     Created 13 technology layers
+Notice 0:     Created 25 technology vias
+Notice 0:     Created 441 library cells
+Notice 0: Finished LEF file:  /openLANE_flow/designs/picorv32a/runs/harshitha_run/tmp/merged_unpadded.lef
+Notice 0: 
+Reading DEF file: /openLANE_flow/designs/picorv32a/runs/harshitha_run/tmp/placement/6-replace.def
+Notice 0: Design: picorv32a
+Notice 0:     Created 409 pins.
+Notice 0:     Created 21190 components and 125669 component-terminals.
+Notice 0:     Created 14938 nets and 55867 connections.
+Notice 0: Finished DEF file: /openLANE_flow/designs/picorv32a/runs/harshitha_run/tmp/placement/6-replace.def
+create_clock [get_ports $::env(CLOCK_PORT)]  -name $::env(CLOCK_PORT)  -period $::env(CLOCK_PERIOD)
+set input_delay_value [expr $::env(CLOCK_PERIOD) * $::env(IO_PCT)]
+set output_delay_value [expr $::env(CLOCK_PERIOD) * $::env(IO_PCT)]
+puts "\[INFO\]: Setting output delay to: $output_delay_value"
+[INFO]: Setting output delay to: 4.946000000000001
+puts "\[INFO\]: Setting input delay to: $input_delay_value"
+[INFO]: Setting input delay to: 4.946000000000001
+set_max_fanout $::env(SYNTH_MAX_FANOUT) [current_design]
+set clk_indx [lsearch [all_inputs] [get_port $::env(CLOCK_PORT)]]
+#set rst_indx [lsearch [all_inputs] [get_port resetn]]
+set all_inputs_wo_clk [lreplace [all_inputs] $clk_indx $clk_indx]
+#set all_inputs_wo_clk_rst [lreplace $all_inputs_wo_clk $rst_indx $rst_indx]
+set all_inputs_wo_clk_rst $all_inputs_wo_clk
+# correct resetn
+set_input_delay $input_delay_value  -clock [get_clocks $::env(CLOCK_PORT)] $all_inputs_wo_clk_rst
+#set_input_delay 0.0 -clock [get_clocks $::env(CLOCK_PORT)] {resetn}
+set_output_delay $output_delay_value  -clock [get_clocks $::env(CLOCK_PORT)] [all_outputs]
+# TODO set this as parameter
+set_driving_cell -lib_cell $::env(SYNTH_DRIVING_CELL) -pin $::env(SYNTH_DRIVING_CELL_PIN) [all_inputs]
+set cap_load [expr $::env(SYNTH_CAP_LOAD) / 1000.0]
+puts "\[INFO\]: Setting load to: $cap_load"
+[INFO]: Setting load to: 0.01765
+set_load  $cap_load [all_outputs]
+[INFO RSZ-0027] Inserted 101 input buffers.
+[INFO RSZ-0028] Inserted 307 output buffers.
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13712_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13743_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13753_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13757_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14170_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17633_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _20100_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23992_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17620_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18368_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17604_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23206_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13794_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18339_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _24470_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _24466_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _24406_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _24347_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23951_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23869_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17522_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23220_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16415_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _22881_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _15202_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _15191_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13815_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13164_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _21976_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17640_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16277_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13481_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13045_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23228_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _23121_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18920_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _18585_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17131_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14940_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13232_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _18584_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18541_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17687_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17681_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17645_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17635_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17618_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17602_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17520_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _16449_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16150_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _13350_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _21533_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16337_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16238_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _15310_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18683_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17788_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_4 _16417_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16029_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18538_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18532_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18469_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18449_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _18428_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17797_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _17694_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17397_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16192_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16066_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16049_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16044_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_4 _15292_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _15265_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _15247_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _15238_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13918_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _13372_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13237_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13128_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _13122_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _21334_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _21061_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _20916_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _20855_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _20500_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _20151_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _20117_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _20047_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _19938_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _19828_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _19783_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _19730_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _19697_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _19608_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _19527_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _19348_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _19236_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _19223_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _19164_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _19115_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _19078_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _19037_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18912_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18898_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18892_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18558_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _18464_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18443_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _18426_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17381_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17378_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17374_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17372_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17368_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17362_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17360_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17356_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17350_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17341_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17324_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17320_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17318_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17314_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17308_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17301_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17295_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17287_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17258_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17249_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17237_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17226_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17216_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17214_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17212_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17210_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17208_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17206_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17204_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17202_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _17200_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17197_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _17195_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17160_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17156_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17145_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17122_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17081_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17076_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17075_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17073_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17069_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17061_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17056_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17050_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17047_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17027_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17026_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17014_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17002_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16981_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16968_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16948_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16944_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16931_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16930_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16928_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16923_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16909_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16900_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16890_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16887_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16861_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16860_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16858_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16853_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16838_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16836_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16835_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16830_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16813_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16805_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16803_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16798_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16795_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16788_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16786_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16775_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16773_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16760_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16754_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16752_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16747_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16734_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16715_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16687_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16677_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16657_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16656_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16653_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16649_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16640_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16639_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16634_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16606_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16605_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16602_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16594_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16585_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16555_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16547_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16544_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16527_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16522_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16519_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16505_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16502_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16493_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16486_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16485_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16474_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16473_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16472_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16471_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16466_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16460_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16393_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16386_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _16367_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _16361_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16360_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16355_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16342_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16327_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16217_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16198_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16172_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16141_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16104_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16102_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16097_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16083_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16081_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16077_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16072_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16064_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16060_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16059_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16052_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16038_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16026_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _16017_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _16010_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16006_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _16004_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _15998_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _15391_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _15341_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _15317_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _15258_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _15255_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14624_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14050_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14048_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14036_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14019_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14017_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14013_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _14009_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13929_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13869_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13649_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13644_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13641_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13626_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13624_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13611_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13608_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13598_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13595_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13592_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13590_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13587_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13459_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13422_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13392_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13377_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _13370_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13217_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13216_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13172_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_4 _13157_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13155_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13129_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13117_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13113_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13111_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13110_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13107_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13106_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13101_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13099_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13098_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13095_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13094_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13093_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13088_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13087_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13086_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13082_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13081_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13080_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13079_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13075_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13074_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13073_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13070_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__clkinv_2 _13068_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13067_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13065_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13061_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _13043_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13018_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_2 _13003_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17861_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17858_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17836_
+Notice 0: Failed(termSize) to swap: sky130_harshitha_inv -> sky130_fd_sc_hd__inv_1 _17770_
+[INFO RSZ-0034] Found 32 slew violations.
+[INFO RSZ-0036] Found 32 capacitance violations.
+[INFO RSZ-0038] Inserted 61 buffers in 32 nets.
+[INFO RSZ-0039] Resized 11626 instances.
+[WARNING DPL-0011] Could not find power special net.
+Design Stats
+--------------------------------
+total instances         21659
+multi row instances         0
+fixed instances          6354
+nets                    15407
+design area          419877.7 u^2
+fixed area             9141.3 u^2
+movable area         146615.6 u^2
+utilization                36 %
+utilization padded         59 %
+rows                      238
+row height                2.7 u
+
+Placement Analysis
+--------------------------------
+total displacement    47487.4 u
+average displacement      2.2 u
+max displacement         39.3 u
+original HPWL        725681.9 u
+legalized HPWL       761375.2 u
+delta HPWL                  5 %
+
+[INFO DPL-0020] Mirrored 6211 instances
+[INFO DPL-0021] HPWL before          761375.2 u
+[INFO DPL-0022] HPWL after           748048.3 u
+[INFO DPL-0023] HPWL delta               -1.8 %

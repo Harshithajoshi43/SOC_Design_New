@@ -1,0 +1,7 @@
+* NGSPICE file created from sky130_harshitha_inv.ext - technology: sky130A
+
+.subckt sky130_harshitha_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.21 pd=3.4 as=0.197 ps=3.36 w=0.64 l=0.23
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.212 pd=3.58 as=0.224 ps=3.64 w=0.7 l=0.23
+.ends
+

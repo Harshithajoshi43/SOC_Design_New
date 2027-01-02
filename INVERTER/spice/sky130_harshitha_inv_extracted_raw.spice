@@ -1,0 +1,23 @@
+* SPICE3 file created from sky130_harshitha_inv.ext - technology: sky130A
+
+.option scale=10m
+
+.subckt sky130_harshitha_inv A Y VPWR VGND
+M1000 Y A VPWR w_n20_124# pshort w=70 l=23
++  ad=2.73n pd=0.218m as=2.45n ps=0.21m
+M1001 Y A VGND SUB nshort w=64 l=23
++  ad=2.62n pd=0.21m as=2.24n ps=0.198m
+C0 Y VPWR 0.152f
+C1 Y w_n20_124# 0.00772f
+C2 VPWR A 0.112f
+C3 Y VGND 0.145f
+C4 VPWR w_n20_124# 0.0277f
+C5 A VGND 0.0841f
+C6 VPWR VGND 0.00177f
+C7 Y A 0.0759f
+C8 VGND SUB 0.375f
+C9 Y SUB 0.152f
+C10 VPWR SUB 0.37f
+C11 A SUB 0.336f
+C12 w_n20_124# SUB 0.382f **FLOATING
+.ends

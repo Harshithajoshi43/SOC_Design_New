@@ -1,0 +1,6 @@
+* Edited from Magic extraction of sky130_harshitha_inv
+
+.subckt sky130_harshitha_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.262 pd=2.10 as=0.224 ps=1.98 w=0.64 l=0.23
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.273 pd=2.18 as=0.245 ps=2.10 w=0.7 l=0.23
+.ends

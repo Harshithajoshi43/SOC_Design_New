@@ -1,0 +1,31 @@
+* Testbench for custom Sky130 inverter
+
+.lib "/home/vsduser/Desktop/work/tools/sky130_fd_pr_models/models/sky130.lib.spice" tt
+
+.include "/home/vsduser/Desktop/work/tools/openlane_working_dir/openlane/vsdstdcelldesign/sky130_harshitha_inv.spice"
+
+
+* Power supplies
+VDD VPWR 0 DC 1.8
+VSS VGND 0 DC 0
+
+* Input pulse: 0 V to 1.8 V
+VIN A 0 PULSE(0 1.8 1n 100p 100p 10n 20n)
+
+* Inverter instance
+XINV A Y VPWR VGND sky130_harshitha_inv
+
+* Small output load for transient simulation
+CLOAD Y 0 10f
+
+* Transient analysis
+.tran 10p 60n
+
+.control
+run
+meas tran output_low AVG v(Y) FROM=12n TO=20n
+meas tran output_high AVG v(Y) FROM=22n TO=30n
+wrdata sky130_harshitha_inv_waveform.csv v(A) v(Y)
+.endc
+
+.end

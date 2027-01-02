@@ -1,0 +1,178 @@
+magic
+tech sky130A
+timestamp 1798869018
+<< error_p >>
+rect 3 258 51 260
+rect 3 250 53 258
+rect 69 250 117 259
+rect 1 233 10 250
+rect 44 245 53 250
+rect 18 228 53 245
+rect 111 244 117 250
+rect 18 220 44 228
+rect 84 227 97 244
+rect 102 241 117 244
+rect 102 227 119 241
+rect 84 223 102 227
+rect 1 203 10 220
+rect 18 216 53 220
+rect 18 203 36 212
+rect 44 203 53 216
+rect 18 186 53 203
+rect 67 213 76 219
+rect 67 202 102 213
+rect 110 202 119 219
+rect 10 185 53 186
+rect 76 197 97 202
+rect 102 197 119 202
+rect 76 196 119 197
+rect 76 185 117 196
+rect 10 180 44 185
+rect 49 180 66 185
+rect 105 180 110 185
+rect 6 163 51 169
+rect 105 163 127 169
+rect -20 114 147 124
+rect 2 90 54 102
+rect 2 85 10 90
+rect 19 85 37 88
+rect 45 85 54 90
+rect 70 100 88 102
+rect 70 93 120 100
+rect 70 90 122 93
+rect 70 85 78 90
+rect 87 85 105 88
+rect 113 85 122 90
+rect 19 71 54 85
+rect 78 76 122 85
+rect 78 71 97 76
+rect 105 71 122 76
+rect 19 67 37 71
+rect 78 63 105 71
+rect 2 46 10 63
+rect 19 46 37 58
+rect 45 46 54 63
+rect 70 59 105 63
+rect 70 46 78 59
+rect 87 46 105 58
+rect 113 46 122 63
+rect 19 41 54 46
+rect 87 41 97 46
+rect 105 41 122 46
+rect 19 31 46 41
+rect 87 38 122 41
+rect 87 31 120 38
+rect 19 29 37 31
+<< nwell >>
+rect -20 114 157 304
+<< nmos >>
+rect 49 26 72 90
+<< pmos >>
+rect 49 180 72 250
+<< ndiff >>
+rect 10 85 49 90
+rect 10 31 19 85
+rect 37 31 49 85
+rect 10 26 49 31
+rect 72 85 113 90
+rect 72 31 87 85
+rect 105 31 113 85
+rect 72 26 113 31
+<< pdiff >>
+rect 8 245 49 250
+rect 8 185 18 245
+rect 36 185 49 245
+rect 8 180 49 185
+rect 72 244 111 250
+rect 72 185 84 244
+rect 102 185 111 244
+rect 72 180 111 185
+<< ndiffc >>
+rect 19 46 37 71
+rect 87 46 105 71
+<< pdiffc >>
+rect 18 203 36 228
+rect 84 202 102 227
+<< poly >>
+rect 49 250 72 263
+rect 49 169 72 180
+rect 6 161 72 169
+rect 6 126 14 161
+rect 42 126 72 161
+rect 6 118 72 126
+rect 49 90 72 118
+rect 49 13 72 26
+<< polycont >>
+rect 14 126 42 161
+<< locali >>
+rect -20 282 143 290
+rect -20 281 100 282
+rect -20 264 23 281
+rect 40 265 100 281
+rect 117 265 143 282
+rect 40 264 143 265
+rect -20 258 143 264
+rect 10 250 45 258
+rect 10 245 44 250
+rect 10 233 35 245
+rect 10 185 18 233
+rect 36 185 44 245
+rect 10 180 44 185
+rect 76 185 84 241
+rect 102 196 110 241
+rect 88 185 110 196
+rect 76 180 110 185
+rect 88 169 105 180
+rect 6 161 51 169
+rect 6 126 14 161
+rect 42 126 51 161
+rect 6 118 51 126
+rect 88 118 133 169
+rect 88 90 105 118
+rect 10 85 45 90
+rect 10 41 19 85
+rect 37 41 45 85
+rect 10 21 45 41
+rect 78 85 113 90
+rect 78 38 87 85
+rect 88 76 113 85
+rect 105 38 113 76
+rect 0 8 146 21
+rect 0 -9 21 8
+rect 38 -9 105 8
+rect 122 -9 146 8
+rect 0 -15 146 -9
+<< viali >>
+rect 23 264 40 281
+rect 100 265 117 282
+rect 21 -9 38 8
+rect 105 -9 122 8
+<< metal1 >>
+rect -20 282 157 296
+rect -20 281 100 282
+rect -20 264 23 281
+rect 40 265 100 281
+rect 117 265 157 282
+rect 40 264 157 265
+rect -20 248 157 264
+rect -11 8 157 24
+rect -11 -9 21 8
+rect 38 -9 105 8
+rect 122 -9 157 8
+rect -11 -24 157 -9
+<< labels >>
+flabel metal1 s 44 258 90 289 0 FreeSans 120 0 0 0 VPWR
+port 3 nsew power bidirectional
+flabel locali s 10 121 45 164 0 FreeSans 120 0 0 0 A
+port 1 nsew signal input
+flabel locali s 96 121 131 164 0 FreeSans 120 0 0 0 Y
+port 2 nsew signal output
+flabel metal1 s 50 -3 105 26 0 FreeSans 120 0 0 0 VGND
+port 5 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 138 272
+string LEFclass CORE
+string LEForigin 0 0
+string LEFsite unithd
+string LEFsource USER
+<< end >>
