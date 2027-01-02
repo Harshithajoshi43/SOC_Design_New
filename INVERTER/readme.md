@@ -366,11 +366,23 @@ This view comes from the LEF, so it shows the outline and pins, not the transist
 | `run_floorplan` failed: no macros found | Used `init_floorplan`, `place_io`, `tap_decap_or` |
 | DEF did not load in Magic | Ran `lef read` and `def read` from tkcon |
 
-## Limitations
+## Characterization
 
-- Timing is not met.
-- The simulation omits parasitic capacitances.
-- Routing, LVS and signoff were not run.
+The delay and transition tables copied from `sky130_vsdinv` were replaced with values measured in ngspice (7 input slews x 7 loads, three corners). Scripts, values and differences are in `characterization/`.
+
+| Rise delay, middle table point | Borrowed | Measured |
+|---|---|---|
+| Slow (ss, 1.6 V, 100 C) | 0.247 ns | 0.460 ns |
+| Typical (tt, 1.8 V, 25 C) | 0.121 ns | 0.202 ns |
+| Fast (ff, 1.95 V, -40 C) | 0.106 ns | 0.164 ns |
+
+| Final run, WNS / TNS (ns) | Borrowed timing | Measured timing |
+|---|---|---|
+| Synthesis | -23.89 / -711.59 | -24.29 / -727.71 |
+| After resizing | -16.40 / -373.20 | -15.80 / -363.63 |
+
+The final run is `harshitha_char2` (`run_characterized/`), where `custom_inv` is placed at (203.78, 13.60) um.
+
 
 ## Repository layout
 
