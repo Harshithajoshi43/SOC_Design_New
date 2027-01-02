@@ -1,0 +1,28 @@
+
+21. Printing statistics.
+
+=== picorv32a ===
+
+   Number of wires:              22831
+   Number of wire bits:          25716
+   Number of public wires:         163
+   Number of public wire bits:    1973
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              17937
+     $_ANDNOT_                    3993
+     $_AND_                       1167
+     $_MUX_                       1664
+     $_NAND_                       879
+     $_NOR_                        577
+     $_NOT_                        939
+     $_ORNOT_                      235
+     $_OR_                        2376
+     $_XNOR_                       596
+     $_XOR_                       2451
+     sky130_fd_sc_hd__dfxtp_2     1613
+     sky130_fd_sc_hd__mux2_1      1225
+     sky130_fd_sc_hd__mux4_1       221
+     sky130_harshitha_inv            1
+

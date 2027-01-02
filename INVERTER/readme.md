@@ -368,8 +368,7 @@ This view comes from the LEF, so it shows the outline and pins, not the transist
 
 ## Limitations
 
-- Timing is not met (WNS about -25 ns with a 5 ns clock).
-- Liberty timing is borrowed from `sky130_vsdinv`, not characterized for this cell.
+- Timing is not met.
 - The simulation omits parasitic capacitances.
 - Routing, LVS and signoff were not run.
 
@@ -380,7 +379,8 @@ This view comes from the LEF, so it shows the outline and pins, not the transist
 | `cell/` | MAG, LEF, GDS |
 | `spice/` | Netlists, testbench, waveform data |
 | `openlane/` | `config.tcl` and RTL |
-| `results/` | Synthesized netlists and placement DEF |
+| `run/`, `run_characterized/` | First and final OpenLANE runs |
+| `characterization/` | Scripts, measured values, old vs new differences |
 | `images/` | Screenshots |
 
 File paths are specific to the lab VM.
