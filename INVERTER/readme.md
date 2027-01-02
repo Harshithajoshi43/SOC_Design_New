@@ -134,7 +134,6 @@ box values 1.29um 1.18um 1.33um 1.69um
 erase locali
 save sky130_harshitha_inv_fix3
 ```
-<img width="1600" height="764" alt="image" src="https://github.com/user-attachments/assets/5c17e786-b8f4-437c-a887-9ce0a5c2bb3b" />
 
 Rename the fixed version:
 
@@ -162,8 +161,8 @@ drc why
 
 **Result:** only `LU.2` and `LU.3` (distance to tap) remain on the standalone cell. Tap cells are added during floorplan.
 
-![Layout](images/01_layout.png)
-![DRC](images/02_drc.png)
+<img width="1852" height="863" alt="image" src="https://github.com/user-attachments/assets/08641687-5d6b-4b90-ab03-7018171c1ced" />
+
 
 ## 4. Export LEF and GDS
 
