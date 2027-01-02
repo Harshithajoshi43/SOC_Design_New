@@ -308,8 +308,10 @@ grep ' custom_inv sky130_harshitha_inv' results/placement/picorv32a.placement.de
 - 1622 instances of the cell in the netlist, including `custom_inv`.
 - DEF entry: `custom_inv sky130_harshitha_inv + PLACED ( 211140 13600 ) N`
 
-![Synthesis](images/04_synthesis.png)
-![DEF](images/05_def.png)
+<img width="1857" height="151" alt="image" src="https://github.com/user-attachments/assets/96b6df98-fdd7-47f7-b2e1-220de208a718" />
+
+<img width="1856" height="117" alt="image" src="https://github.com/user-attachments/assets/be5a2cab-41bd-465b-9e30-185518b824c5" />
+
 
 ## 9. View the placement in Magic
 
@@ -332,7 +334,8 @@ expand
 
 This view comes from the LEF, so it shows the outline and pins, not the transistors.
 
-![Placement](images/06_magic_placement.png)
+<img width="1855" height="911" alt="image" src="https://github.com/user-attachments/assets/f22f9e2c-8fea-4aa4-b9e1-26c1061d82d0" />
+
 
 ## Problems faced and solutions
 
