@@ -383,6 +383,7 @@ The delay and transition tables copied from `sky130_vsdinv` were replaced with v
 
 The final run is `harshitha_char2` (`run_characterized/`), where `custom_inv` is placed at (203.78, 13.60) um.
 
+<img width="953" height="431" alt="image" src="https://github.com/user-attachments/assets/ae91dc0a-ad3f-4c34-b705-3cf18ad5caa6" />
 
 ## Repository layout
 
