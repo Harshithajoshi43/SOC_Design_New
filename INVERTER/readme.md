@@ -356,7 +356,7 @@ This view comes from the LEF, so it shows the outline and pins, not the transist
 <img width="1855" height="911" alt="image" src="https://github.com/user-attachments/assets/f22f9e2c-8fea-4aa4-b9e1-26c1061d82d0" />
 
 
-## Problems faced and solutions
+##  Problems faced and solutions
 
 | Problem | Solution |
 |---|---|
@@ -366,7 +366,7 @@ This view comes from the LEF, so it shows the outline and pins, not the transist
 | `run_floorplan` failed: no macros found | Used `init_floorplan`, `place_io`, `tap_decap_or` |
 | DEF did not load in Magic | Ran `lef read` and `def read` from tkcon |
 
-## Characterization
+## 10. Characterization
 
 The delay and transition tables copied from `sky130_vsdinv` were replaced with values measured in ngspice (7 input slews x 7 loads, three corners). Scripts, values and differences are in `characterization/`.
 
