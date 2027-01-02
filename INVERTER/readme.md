@@ -174,7 +174,8 @@ lef write sky130_harshitha_inv.lef
 gds write sky130_harshitha_inv.gds
 ```
 
-![LEF](images/03_lef.png)
+<img width="1853" height="674" alt="image" src="https://github.com/user-attachments/assets/70318ecf-7210-40f6-8825-0f42d92c1ed4" />
+
 
 ## 5. SPICE extraction and simulation
 
@@ -216,7 +217,8 @@ plot v(A) v(Y)
 
 `Y` should be the inverse of `A`.
 
-![Waveform](images/07_waveform.png)
+<img width="1600" height="769" alt="image" src="https://github.com/user-attachments/assets/554391e4-9199-4594-a70d-08e612c9f5ce" />
+
 
 ## 6. Add the cell to PicoRV32
 
