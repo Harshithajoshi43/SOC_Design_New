@@ -18,7 +18,26 @@ Magic (layout, DRC, extraction), ngspice (simulation), OpenLANE v0.21 / `openlan
 
 ## Process overview
 
-Layout → DRC → LEF/GDS → SPICE and simulation → Liberty and RTL integration → Synthesis → Floorplan → Placement → Verification
+```mermaid
+flowchart TD
+    subgraph P1 [Phase 1: Standard Cell & IP Library Generation]
+        A[Cell Layout<br/>Magic / Virtuoso] --> B[DRC / LVS &<br/>Parasitic Extraction]
+        B --> C[LEF Abstract & GDS Full]
+        B --> D[SPICE Netlist & Simulation<br/>Ngspice / HSPICE]
+        D --> E[Liberty .lib<br/>Characterization]
+    end
+
+    subgraph P2 [Phase 2: ASIC Digital Implementation RTL-to-GDSII]
+        F[Liberty .lib + RTL Code Integration] --> G[Logic Synthesis<br/>Yosys / Design Compiler]
+        G --> H[Floorplanning<br/>Die Area, I/O, Power Grid]
+        H --> I[Placement<br/>Standard Cells + CTS + Routing]
+        I --> J[Sign-Off Verification<br/>STA, DRC, LVS, Gate-Level Sim]
+    end
+
+    C -->|Physical Views| F
+    E -->|Timing & Power Views| F
+```
+
 
 Paths used below:
 
