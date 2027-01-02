@@ -134,6 +134,7 @@ box values 1.29um 1.18um 1.33um 1.69um
 erase locali
 save sky130_harshitha_inv_fix3
 ```
+<img width="1600" height="764" alt="image" src="https://github.com/user-attachments/assets/5c17e786-b8f4-437c-a887-9ce0a5c2bb3b" />
 
 Rename the fixed version:
 
